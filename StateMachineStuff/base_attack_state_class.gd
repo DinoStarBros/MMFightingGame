@@ -2,6 +2,7 @@ extends State
 class_name BaseAttackState
 
 var _what_was_pressed : Command.CommandTypes
+var attack_resource : BaseAttackResource
 
 func what_was_just_pressed(restart_buffer_input: bool = false) -> Command.CommandTypes:
 	if restart_buffer_input:

@@ -47,6 +47,12 @@ func standing_heavy() -> void:
 func qcf_light() -> void:
 	play_animation("qcf_light")
 
+func qcf_medium() -> void:
+	play_animation("qcf_medium")
+
+func qcf_heavy() -> void:
+	play_animation("qcf_heavy")
+
 func dp_light() -> void:
 	play_animation("dp_light")
 
@@ -54,7 +60,7 @@ func play_hurt() -> void:
 	call_deferred("play_animation", "hurt")
 	#play_animation("hurt")
 
-func play_animation(animation_name : String):
+func play_animation(animation_name : StringName):
 	anim.stop()
 	anim.play(animation_name)
 	show_specific_sprite(animation_name)

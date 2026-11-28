@@ -41,5 +41,7 @@ func change_state(new_state_name: String, extra_data: Dictionary = {}) -> void:
 		current_state.enter(extra_data)
 		if current_state is BaseAttackState:
 			current_state.what_was_just_pressed(true)
+		if current_state is ProjectileAttackState:
+			current_state.projectile_spawned = false
 	
 	current_state.frames_elapsed = 0

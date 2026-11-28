@@ -133,7 +133,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("sprites/qcf_light/PointLight2D:energy")
+tracks/9/path = NodePath("sprites/qcf_light/ll:energy")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -201,6 +201,54 @@ tracks/14/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("sprites/qcf_medium:frame")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("sprites/qcf_medium/ml:energy")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("sprites/qcf_heavy:frame")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("sprites/qcf_heavy/ml:energy")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_8axca"]
@@ -369,6 +417,58 @@ tracks/1/keys = {
 "values": [Vector2(0.8, 1.2), Vector2(1, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_vn2kr"]
+resource_name = "qcf_heavy"
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprites/qcf_heavy:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.18333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprites/qcf_heavy/ml:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.18333334, 0.21666668, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sfx/shoot:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.016666668),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sfx/shoot2:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
 [sub_resource type="Animation" id="Animation_jjsi8"]
 resource_name = "qcf_light"
 length = 0.78333503
@@ -380,7 +480,7 @@ tracks/0/path = NodePath("sprites/qcf_light:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.23333333),
+"times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 1]
@@ -392,7 +492,7 @@ tracks/1/path = NodePath("sfx/shoot:playing")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.058253903),
+"times": PackedFloat32Array(0.083333336),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -400,11 +500,11 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("sprites/qcf_light/PointLight2D:energy")
+tracks/2/path = NodePath("sprites/qcf_light/ll:energy")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.21666668, 0.25, 0.28333333),
+"times": PackedFloat32Array(0, 0.25, 0.2833333, 0.31666666),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0, 0.0]
@@ -420,6 +520,58 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_utfsk"]
+resource_name = "qcf_medium"
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprites/qcf_medium:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.21666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sfx/shoot:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.049999997),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sfx/shoot2:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.23333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprites/qcf_medium/ml:energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.21666668, 0.25, 0.28333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 0.0]
 }
 
 [sub_resource type="Animation" id="Animation_pehwl"]
@@ -565,7 +717,9 @@ _data = {
 &"hurt": SubResource("Animation_gyt5j"),
 &"idle": SubResource("Animation_xi5uw"),
 &"jump": SubResource("Animation_dow8o"),
+&"qcf_heavy": SubResource("Animation_vn2kr"),
 &"qcf_light": SubResource("Animation_jjsi8"),
+&"qcf_medium": SubResource("Animation_utfsk"),
 &"standing_heavy": SubResource("Animation_pehwl"),
 &"standing_light": SubResource("Animation_h6moj"),
 &"standing_medium": SubResource("Animation_rhcl0"),
@@ -627,6 +781,7 @@ visible = false
 texture = ExtResource("6_dl5dx")
 
 [node name="standing_light" type="Sprite2D" parent="sprites" unique_id=672655471]
+visible = false
 texture = ExtResource("9_8axca")
 hframes = 8
 frame = 1
@@ -663,7 +818,30 @@ texture = ExtResource("17_ap1fo")
 hframes = 2
 frame = 1
 
-[node name="PointLight2D" type="PointLight2D" parent="sprites/qcf_light" unique_id=1084510107]
+[node name="ll" type="PointLight2D" parent="sprites/qcf_light" unique_id=1084510107]
+position = Vector2(18, 0)
+color = Color(1, 1, 0.23921569, 1)
+energy = 0.0
+texture = ExtResource("12_67ub0")
+
+[node name="qcf_medium" type="Sprite2D" parent="sprites" unique_id=1161513561]
+visible = false
+texture = ExtResource("17_ap1fo")
+hframes = 2
+frame = 1
+
+[node name="ml" type="PointLight2D" parent="sprites/qcf_medium" unique_id=469006668]
+position = Vector2(18, 0)
+color = Color(1, 1, 0.23921569, 1)
+energy = 0.0
+texture = ExtResource("12_67ub0")
+
+[node name="qcf_heavy" type="Sprite2D" parent="sprites" unique_id=1575949399]
+texture = ExtResource("17_ap1fo")
+hframes = 2
+frame = 1
+
+[node name="ml" type="PointLight2D" parent="sprites/qcf_heavy" unique_id=757506864]
 position = Vector2(18, 0)
 color = Color(1, 1, 0.23921569, 1)
 energy = 0.0
@@ -752,6 +930,7 @@ disabled = true
 debug_color = Color(0.99409217, 0.07362086, 0, 0.41960785)
 
 [node name="StandingL" parent="Hitboxes" unique_id=240308529 instance=ExtResource("4_ci7t1")]
+attack_type = 1
 
 [node name="slh" type="CollisionShape2D" parent="Hitboxes/StandingL" unique_id=1378672286]
 position = Vector2(14.25, -1)

@@ -1,6 +1,8 @@
 extends Area2D
 class_name HitboxComponent
 
+@export var attack_type : AttackClass.attack_types
+
 var attack : AttackClass = AttackClass.new()
 
 signal Hit(attack: AttackClass)

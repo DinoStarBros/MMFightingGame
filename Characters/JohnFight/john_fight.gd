@@ -42,11 +42,12 @@ func hurt(attack: AttackClass) -> void:
 		}
 	)
 
-func spawn_bullet() -> void:
+func spawn_bullet(attack_resource : ProjectileAttackResource) -> void:
 	var bullet : Projectile = References.bullet_scn.instantiate()
 	if bullet.hitbox:
 		bullet.hitbox.collision_layer_setup(is_p1)
-		bullet.hitbox.load_data_from_resource(attacks_moveset["QCFL"])
+		bullet.hitbox.load_data_from_resource(attack_resource)
+	bullet.lifetime = attack_resource.projectile_lifetime
 	References.stage.add_child(bullet)
-	bullet.velocity.x = current_side_facing * 2000
+	bullet.velocity.x = current_side_facing * attack_resource.projectile_speed
 	bullet.global_position = global_position

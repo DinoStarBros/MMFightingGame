@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ProjectileAttackResource" format=3 uid="uid://g2q642p2cg76"]
+
+[ext_resource type="Script" uid="uid://dnuwa8e5lfnco" path="res://Resources/AttackResources/ProjectileAttackResource.gd" id="1_5vd4f"]
+
+[resource]
+script = ExtResource("1_5vd4f")
+projectile_spawn_frame = 11
+damage = 700.0
+stun_frames_on_hit = 17
+stun_frames_on_block = 12
+recovery_start_frame = -1
+total_frames = 47
+metadata/_custom_type_script = "uid://dnuwa8e5lfnco"

@@ -59,6 +59,12 @@ func standing_heavy() -> void:
 func qcf_light() -> void:
 	assert(false, "Override this function")
 
+func qcf_medium() -> void:
+	assert(false, "Override this function")
+
+func qcf_heavy() -> void:
+	assert(false, "Override this function")
+
 func dp_light() -> void:
 	assert(false, "Override this function")
 

@@ -106,9 +106,7 @@ var gatling_count : int
 @export_subgroup("Dash Frames")
 @export var f_dash_total_frames : int = 19
 @export var b_dash_total_frames : int = 23
-@export_subgroup("QCF Specials")
-@export var qcf_light_frame_total : int = 47
-@export var qcf_l_startup : int = 14
+
 @export_subgroup("DP Specials")
 @export var dp_l_startup : int = 5
 @export var dp_l_frame_total : int = 14
@@ -120,24 +118,28 @@ var gatling_count : int
 ## The light medium heavy attacks
 func lmh_attacks_handle() -> void:
 	if AttackInput.attack_just_pressed(self, Command.CommandTypes.ONE):
-		state_machine.change_state("StandingLight")
+		state_machine.change_state("StandingL")
 		#state_machine.change_state("LMHStandingAttacks", {"button_pressed": Command.CommandTypes.ONE})
 	if AttackInput.attack_just_pressed(self, Command.CommandTypes.TWO):
-		state_machine.change_state("StandingMedium")
+		state_machine.change_state("StandingM")
 		#state_machine.change_state("LMHStandingAttacks", {"button_pressed": Command.CommandTypes.TWO})
 	if AttackInput.attack_just_pressed(self, Command.CommandTypes.THREE):
-		state_machine.change_state("StandingHeavy")
+		state_machine.change_state("StandingH")
 		#state_machine.change_state("LMHStandingAttacks", {"button_pressed": Command.CommandTypes.THREE})
 
 ## Special Moves with the QCF
 func qcf_specials_handle() -> void:
 	if AttackInput.attack_just_pressed(self, Command.CommandTypes.ONE):
-		state_machine.change_state("QCFLight")
+		state_machine.change_state("QCFL")
+	if AttackInput.attack_just_pressed(self, Command.CommandTypes.TWO):
+		state_machine.change_state("QCFM")
+	if AttackInput.attack_just_pressed(self, Command.CommandTypes.THREE):
+		state_machine.change_state("QCFH")
 
 ## Special Moves with the DP input
 func dp_specials_handle() -> void:
 	if AttackInput.attack_just_pressed(self, Command.CommandTypes.ONE):
-		state_machine.change_state("DPLight")
+		state_machine.change_state("DPL")
 
 ## All grounded attacks/actions, like LMH attacks, Fireball, DP, etc.
 func grounded_attacks_handle() -> void:
@@ -162,23 +164,23 @@ func easy_button_specials() -> void:
 			or
 			AttackInput.attack_just_pressed(self, Command.CommandTypes.FOUR)
 		):
-			state_machine.change_state("DPLight")
+			state_machine.change_state("DPL")
 		elif AttackInput.attack_just_pressed(self, Command.CommandTypes.TWO_FOUR):
-			state_machine.change_state("DPMedium")
+			state_machine.change_state("DPM")
 		elif AttackInput.attack_just_pressed(self, Command.CommandTypes.THREE_FOUR):
-			state_machine.change_state("DPHeavy")
+			state_machine.change_state("DPH")
 	else:
 		if (
 		AttackInput.attack_just_pressed(self, Command.CommandTypes.ONE_FOUR)
 		or
 		AttackInput.attack_just_pressed(self, Command.CommandTypes.FOUR)
 		):
-			state_machine.change_state("QCFLight")
+			state_machine.change_state("QCFL")
 			
 		elif AttackInput.attack_just_pressed(self, Command.CommandTypes.TWO_FOUR):
-			state_machine.change_state("QCFMedium")
+			state_machine.change_state("QCFM")
 		elif AttackInput.attack_just_pressed(self, Command.CommandTypes.THREE_FOUR):
-			state_machine.change_state("QCFHeavy")
+			state_machine.change_state("QCFH")
 
 ## For States where the character's supposed to stand still, like attacks
 func apply_friction(friction:float = 0.7) -> void:
