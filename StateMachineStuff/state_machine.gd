@@ -12,6 +12,8 @@ func _ready() -> void:
 		if child is State:
 			states[child.name.to_lower()] = child
 			child.state_machine = self
+		if child is BaseAttackState:
+			child.initialize_attack_resource()
 	
 	if initial_state:
 		change_state(initial_state.name.to_lower())

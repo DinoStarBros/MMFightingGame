@@ -99,21 +99,13 @@ var gatling_count : int
 @export var backward_dash_speed : float = 800
 @export var b_dash_friction : float = 0.9
 
-@export_category("Frame Data BS")
+@export_category("Basic Movements Frame Data")
 @export_subgroup("Jump Frame Data")
 @export var jump_startup_frames : int = 3
 @export var landing_recovery_frames : int = 1
 @export_subgroup("Dash Frames")
 @export var f_dash_total_frames : int = 19
 @export var b_dash_total_frames : int = 23
-
-@export_subgroup("DP Specials")
-@export var dp_l_startup : int = 5
-@export var dp_l_frame_total : int = 14
-
-@export_category("Damage Stats")
-@export var qcf_l_dmg : float = 700
-@export var projectile_x_speed : float = 2000
 
 ## The light medium heavy attacks
 func lmh_attacks_handle() -> void:

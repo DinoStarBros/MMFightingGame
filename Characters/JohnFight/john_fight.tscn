@@ -15,8 +15,11 @@
 [ext_resource type="Resource" uid="uid://g2q642p2cg76" path="res://Resources/AttackResources/JohnFightAttackResources/QCFH.tres" id="8_byjii"]
 [ext_resource type="Script" uid="uid://djxm2phipbel8" path="res://Characters/JohnFight/states/back.gd" id="8_l57mv"]
 [ext_resource type="Script" uid="uid://c502a4wubbbr5" path="res://Characters/JohnFight/states/forward_ground_dash.gd" id="9_6rsc1"]
+[ext_resource type="Resource" uid="uid://crmf06vifpvlc" path="res://Resources/AttackResources/JohnFightAttackResources/DPL.tres" id="9_w6hpf"]
+[ext_resource type="Resource" uid="uid://oydqw81vbvff" path="res://Resources/AttackResources/JohnFightAttackResources/DPM.tres" id="10_cxqh1"]
 [ext_resource type="Script" uid="uid://biip0biuy7xx6" path="res://Characters/JohnFight/states/back_ground_dash.gd" id="10_w86kj"]
 [ext_resource type="Script" uid="uid://bgpcys4el0beh" path="res://Characters/JohnFight/states/jump_startup.gd" id="11_4htpn"]
+[ext_resource type="Resource" uid="uid://hc01wh033e7o" path="res://Resources/AttackResources/JohnFightAttackResources/DPH.tres" id="11_072t0"]
 [ext_resource type="Script" uid="uid://dvpvnaff37mff" path="res://Characters/JohnFight/states/standing_light.gd" id="11_hucss"]
 [ext_resource type="Script" uid="uid://bukh4s5nqam6t" path="res://Characters/JohnFight/states/landing_recovery.gd" id="12_ecpc3"]
 [ext_resource type="Script" uid="uid://6hlrfmwrsnfu" path="res://Characters/JohnFight/states/jump.gd" id="12_en13x"]
@@ -50,6 +53,9 @@ font_size = 40
 collision_layer = 0
 script = ExtResource("1_17b07")
 attacks_moveset = Dictionary[StringName, ExtResource("2_t33po")]({
+&"DPH": ExtResource("11_072t0"),
+&"DPL": ExtResource("9_w6hpf"),
+&"DPM": ExtResource("10_cxqh1"),
 &"QCFH": ExtResource("8_byjii"),
 &"QCFL": ExtResource("6_tn6j2"),
 &"QCFM": ExtResource("7_rvl0h"),

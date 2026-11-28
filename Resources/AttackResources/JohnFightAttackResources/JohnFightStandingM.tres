@@ -10,4 +10,5 @@ stun_frames_on_hit = 16
 stun_frames_on_block = 10
 recovery_start_frame = 10
 total_frames = 20
+startup_frames_time = 6
 metadata/_custom_type_script = "uid://cl78baa2ij84u"

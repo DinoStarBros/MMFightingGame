@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BaseAttackResource" format=3 uid="uid://oydqw81vbvff"]
+
+[ext_resource type="Script" uid="uid://cl78baa2ij84u" path="res://Resources/AttackResources/BaseAttackResource.gd" id="1_8l7p1"]
+
+[resource]
+script = ExtResource("1_8l7p1")
+damage = 750.0
+knockback = 700.0
+stun_frames_on_hit = 21
+stun_frames_on_block = 15
+recovery_start_frame = 14
+total_frames = 48
+startup_frames_time = 6
+metadata/_custom_type_script = "uid://cl78baa2ij84u"
