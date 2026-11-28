@@ -5,7 +5,7 @@ class_name InputCheck
 ## e.g. holding forward for 30 frames after QCF and then LP will 
 ## still do fireball.
 ##  This is in frames
-const MOTION_INPUT_BUFFER_WINDOW : float = 30
+const MOTION_INPUT_BUFFER_WINDOW : float = 20
 const DASH_TAP_WINDOW : float = 12
 
 ## Just a place to store the classes that inherit this 

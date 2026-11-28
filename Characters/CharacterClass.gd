@@ -81,7 +81,7 @@ var atk_frames_length_history : Array
 
 var gatling_count : int
 
-@export var attacks_moveset : Dictionary[String, BaseAttackResource]
+@export var attacks_moveset : Dictionary[StringName, BaseAttackResource]
 
 @export var character_p1_or_p2 : CharacterP1orP2
 @export var input_reader : InputReader
@@ -121,10 +121,13 @@ var gatling_count : int
 func lmh_attacks_handle() -> void:
 	if AttackInput.attack_just_pressed(self, Command.CommandTypes.ONE):
 		state_machine.change_state("StandingLight")
+		#state_machine.change_state("LMHStandingAttacks", {"button_pressed": Command.CommandTypes.ONE})
 	if AttackInput.attack_just_pressed(self, Command.CommandTypes.TWO):
 		state_machine.change_state("StandingMedium")
+		#state_machine.change_state("LMHStandingAttacks", {"button_pressed": Command.CommandTypes.TWO})
 	if AttackInput.attack_just_pressed(self, Command.CommandTypes.THREE):
 		state_machine.change_state("StandingHeavy")
+		#state_machine.change_state("LMHStandingAttacks", {"button_pressed": Command.CommandTypes.THREE})
 
 ## Special Moves with the QCF
 func qcf_specials_handle() -> void:
@@ -139,13 +142,13 @@ func dp_specials_handle() -> void:
 ## All grounded attacks/actions, like LMH attacks, Fireball, DP, etc.
 func grounded_attacks_handle() -> void:
 	
-	if MotionInput.quarter_circle_forward(self):
-		
-		qcf_specials_handle()
-		
-	elif MotionInput.dragon_punch_forward(self):
+	if MotionInput.dragon_punch_forward(self):
 		
 		dp_specials_handle()
+		
+	elif MotionInput.quarter_circle_forward(self):
+		
+		qcf_specials_handle()
 		
 	else:
 		lmh_attacks_handle()

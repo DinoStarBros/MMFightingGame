@@ -6,8 +6,6 @@ class_name State
 var state_machine : StateMachine
 var frames_elapsed : int = 0
 
-var what_was_pressed : Command.CommandTypes
-
 func enter(extra_data: Dictionary = {}) -> void:
 	pass
 

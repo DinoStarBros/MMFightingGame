@@ -32,10 +32,14 @@ func _input(event: InputEvent) -> void:
 func change_state(new_state_name: String, extra_data: Dictionary = {}) -> void:
 	if current_state:
 		current_state.exit()
+		if current_state is BaseAttackState:
+			current_state.what_was_just_pressed(true)
 	
 	current_state = states.get(new_state_name.to_lower())
 	
 	if current_state:
 		current_state.enter(extra_data)
+		if current_state is BaseAttackState:
+			current_state.what_was_just_pressed(true)
 	
 	current_state.frames_elapsed = 0

@@ -4,5 +4,8 @@
 
 [resource]
 script = ExtResource("1_xcc5n")
-knockback = 100.0
+cancel_routes = Dictionary[int, StringName]({
+10: &"StandingM",
+11: &"StandingH"
+})
 metadata/_custom_type_script = "uid://cl78baa2ij84u"

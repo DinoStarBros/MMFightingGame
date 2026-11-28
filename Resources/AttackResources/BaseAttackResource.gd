@@ -9,3 +9,6 @@ class_name BaseAttackResource
 @export var recovery_start_frame: int = 7
 
 @export var total_frames: int = 13
+
+@export_category("Cancel/Gatling stuff")
+@export var cancel_routes : Dictionary[Command.CommandTypes, StringName]

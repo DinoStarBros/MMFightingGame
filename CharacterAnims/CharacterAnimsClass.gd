@@ -12,7 +12,7 @@ signal AnimationDone
 
 @onready var p : Character = get_parent()
 
-@export var hitboxes : Dictionary[String, HitboxComponent]
+@export var hitboxes : Dictionary[StringName, HitboxComponent]
 
 func setup_hitboxes() -> void:
 	await get_tree().process_frame

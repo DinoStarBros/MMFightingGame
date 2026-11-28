@@ -47,11 +47,11 @@ font_size = 40
 [node name="JohnFight" type="CharacterBody2D" unique_id=1012419678 node_paths=PackedStringArray("input_reader", "character_anim", "state_machine", "generic_character_sfx")]
 collision_layer = 0
 script = ExtResource("1_17b07")
-attacks_moveset = Dictionary[String, ExtResource("2_t33po")]({
-"QCFL": ExtResource("6_tn6j2"),
-"StandingH": ExtResource("5_q25jh"),
-"StandingL": ExtResource("3_t12s2"),
-"StandingM": ExtResource("4_t12s2")
+attacks_moveset = Dictionary[StringName, ExtResource("2_t33po")]({
+&"QCFL": ExtResource("6_tn6j2"),
+&"StandingH": ExtResource("5_q25jh"),
+&"StandingL": ExtResource("3_t12s2"),
+&"StandingM": ExtResource("4_t12s2")
 })
 input_reader = NodePath("InputReader")
 character_anim = NodePath("JohnFightAnims")
@@ -87,9 +87,9 @@ unique_name_in_owner = true
 position = Vector2(0, -38)
 scale = Vector2(5.3, 5.3)
 hitboxes = {
-"StandingH": NodePath("Hitboxes/StandingH"),
-"StandingL": NodePath("Hitboxes/StandingL"),
-"StandingM": NodePath("Hitboxes/StandingM")
+&"StandingH": NodePath("Hitboxes/StandingH"),
+&"StandingL": NodePath("Hitboxes/StandingL"),
+&"StandingM": NodePath("Hitboxes/StandingM")
 }
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1813402477]

@@ -4,7 +4,7 @@ func enter(extra_data: Dictionary = {}) -> void:
 	frames_elapsed = 0
 	
 	p.character_anim.dp_light()
-	what_was_pressed = Command.CommandTypes.NEUTRAL
+	#what_was_pressed = Command.CommandTypes.NEUTRAL
 
 func physics_update(delta: float) -> void:
 	p.apply_friction()
@@ -21,5 +21,5 @@ func physics_update(delta: float) -> void:
 			state_machine.change_state("Fall")
 
 func exit() -> void:
-	what_was_pressed = Command.CommandTypes.NEUTRAL
+	#what_was_pressed = Command.CommandTypes.NEUTRAL
 	p.velocity.y *= 0.5

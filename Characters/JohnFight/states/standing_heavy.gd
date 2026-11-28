@@ -1,10 +1,9 @@
-extends State
+extends BaseAttackState
 
 func enter(extra_data: Dictionary = {}) -> void:
 	frames_elapsed = 0
 	
 	p.character_anim.standing_heavy()
-	what_was_pressed = Command.CommandTypes.NEUTRAL
 
 func physics_update(delta: float) -> void:
 	
@@ -15,4 +14,4 @@ func physics_update(delta: float) -> void:
 		state_machine.change_state("Idle")
 
 func exit() -> void:
-	what_was_pressed = Command.CommandTypes.NEUTRAL
+	pass

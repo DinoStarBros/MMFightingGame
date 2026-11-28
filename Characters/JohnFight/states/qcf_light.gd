@@ -7,7 +7,7 @@ func enter(extra_data: Dictionary = {}) -> void:
 	frames_elapsed = 0
 	
 	p.character_anim.qcf_light()
-	what_was_pressed = Command.CommandTypes.NEUTRAL
+	#what_was_pressed = Command.CommandTypes.NEUTRAL
 	bullet_spawned = false
 	
 	#bullet_velocity.x = p.projectile_x_speed * p.current_side_facing
@@ -24,4 +24,5 @@ func physics_update(delta: float) -> void:
 		state_machine.change_state("Idle")
 
 func exit() -> void:
-	what_was_pressed = Command.CommandTypes.NEUTRAL
+	#what_was_pressed = Command.CommandTypes.NEUTRAL
+	pass
