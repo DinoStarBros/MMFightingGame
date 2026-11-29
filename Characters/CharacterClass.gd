@@ -94,6 +94,8 @@ var gatling_count : int
 @export var backward_move_speed : float = 300
 @export var jump_speed: float = 700
 @export_subgroup("Dash Stats")
+@export var can_dash_jump : bool = true
+@export var can_sprint : bool = true
 @export var forward_dash_speed : float = 1000
 @export var f_dash_friction : float = 0.9
 @export var backward_dash_speed : float = 800

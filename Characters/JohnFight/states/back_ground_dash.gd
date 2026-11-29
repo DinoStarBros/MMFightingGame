@@ -13,3 +13,6 @@ func physics_update(delta: float) -> void:
 	frames_elapsed += 1
 	if frames_elapsed >= p.b_dash_total_frames:
 		state_machine.change_state("Idle")
+	
+	if DirectionInput.up_backward_pressed(p) and p.can_dash_jump:
+		state_machine.change_state("DashJumpBack")

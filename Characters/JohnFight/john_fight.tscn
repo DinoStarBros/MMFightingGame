@@ -31,12 +31,15 @@
 [ext_resource type="Script" uid="uid://ba6t0fijg8f0c" path="res://Characters/JohnFight/states/qcf_light.gd" id="18_feh3i"]
 [ext_resource type="Script" uid="uid://ddy67n8jvl78x" path="res://Characters/JohnFight/states/qcf_medium.gd" id="21_ecpc3"]
 [ext_resource type="PackedScene" uid="uid://b22elq4qgcjq7" path="res://Components/HurtboxComponent/hurtbox_component.tscn" id="22_a66md"]
+[ext_resource type="Script" uid="uid://dgwfchd1xieio" path="res://Characters/JohnFight/states/sprint_forward.gd" id="22_ss4kd"]
 [ext_resource type="PackedScene" uid="uid://cbhff7nk3xl23" path="res://Components/HealthComponent/health_component.tscn" id="23_4coxi"]
 [ext_resource type="Script" uid="uid://cow2jorw367uq" path="res://Characters/JohnFight/states/dp_light.gd" id="23_6rbuj"]
 [ext_resource type="Script" uid="uid://dshicrgcb5hiw" path="res://Characters/JohnFight/states/qcf_heavy.gd" id="23_sw3hs"]
 [ext_resource type="Script" uid="uid://0xqnu655yqy0" path="res://Characters/JohnFight/states/dp_medium.gd" id="25_g6r8u"]
 [ext_resource type="Script" uid="uid://ctvvm5rewb5j2" path="res://Characters/JohnFight/states/dp_heavy.gd" id="26_32m8y"]
 [ext_resource type="Script" uid="uid://dsytli4jp4uqn" path="res://Characters/JohnFight/states/HurtStates/normal_hurt.gd" id="27_32m8y"]
+[ext_resource type="Script" uid="uid://k3ugdalw7k2" path="res://Characters/JohnFight/states/dash_jump_forward.gd" id="27_wln63"]
+[ext_resource type="Script" uid="uid://85txnwmj5quk" path="res://Characters/JohnFight/states/dash_jump_back.gd" id="28_32rx5"]
 [ext_resource type="PackedScene" uid="uid://dryipx6eo8d1y" path="res://UIStuff/fancy_healthbar/fancy_healthbar.tscn" id="28_ewtop"]
 [ext_resource type="PackedScene" uid="uid://bvyupa5am5ug6" path="res://Scenes/GenericCharacterSFX/generic_character_sfx.tscn" id="29_2yygh"]
 [ext_resource type="Script" uid="uid://bubfcq8mrt6g8" path="res://Characters/JohnFight/states/HurtStates/launch_hurt.gd" id="39_cxqh1"]
@@ -148,6 +151,9 @@ script = ExtResource("8_l57mv")
 [node name="ForwardGroundDash" type="Node" parent="StateMachine" unique_id=1756864715]
 script = ExtResource("9_6rsc1")
 
+[node name="SprintForward" type="Node" parent="StateMachine" unique_id=714741011]
+script = ExtResource("22_ss4kd")
+
 [node name="BackGroundDash" type="Node" parent="StateMachine" unique_id=27709514]
 script = ExtResource("10_w86kj")
 
@@ -164,6 +170,12 @@ script = ExtResource("13_8tblb")
 
 [node name="BackJump" type="Node" parent="StateMachine" unique_id=1165425381]
 script = ExtResource("15_3klag")
+
+[node name="DashJumpForward" type="Node" parent="StateMachine" unique_id=396680805]
+script = ExtResource("27_wln63")
+
+[node name="DashJumpBack" type="Node" parent="StateMachine" unique_id=964851937]
+script = ExtResource("28_32rx5")
 
 [node name="Fall" type="Node" parent="StateMachine" unique_id=1398486933]
 script = ExtResource("13_un0rh")

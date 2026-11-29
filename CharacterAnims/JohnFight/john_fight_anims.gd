@@ -62,6 +62,9 @@ func play_normal_hurt() -> void:
 func play_knockdown_hurt() -> void:
 	call_deferred("play_animation", "knockdown_hurt")
 
+func play_sprint_forward() -> void:
+	play_animation("sprint_forward")
+
 func play_animation(animation_name : StringName):
 	anim.stop()
 	anim.play(animation_name)
