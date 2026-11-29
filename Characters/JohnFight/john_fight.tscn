@@ -39,6 +39,7 @@
 [ext_resource type="Script" uid="uid://dsytli4jp4uqn" path="res://Characters/JohnFight/states/hurt_1.gd" id="27_32m8y"]
 [ext_resource type="PackedScene" uid="uid://dryipx6eo8d1y" path="res://UIStuff/fancy_healthbar/fancy_healthbar.tscn" id="28_ewtop"]
 [ext_resource type="PackedScene" uid="uid://bvyupa5am5ug6" path="res://Scenes/GenericCharacterSFX/generic_character_sfx.tscn" id="29_2yygh"]
+[ext_resource type="Script" uid="uid://bubfcq8mrt6g8" path="res://Characters/JohnFight/states/launch_hurt.gd" id="39_cxqh1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4coxi"]
 size = Vector2(74, 159)
@@ -97,6 +98,7 @@ unique_name_in_owner = true
 position = Vector2(0, -38)
 scale = Vector2(5.3, 5.3)
 hitboxes = {
+&"QCFL": NodePath("Hitboxes/QCFL"),
 &"StandingH": NodePath("Hitboxes/StandingH"),
 &"StandingL": NodePath("Hitboxes/StandingL"),
 &"StandingM": NodePath("Hitboxes/StandingM")
@@ -195,5 +197,8 @@ script = ExtResource("26_32m8y")
 
 [node name="Hurt1" type="Node" parent="StateMachine" unique_id=871778356]
 script = ExtResource("27_32m8y")
+
+[node name="LaunchHurt" type="Node" parent="StateMachine" unique_id=1421853964]
+script = ExtResource("39_cxqh1")
 
 [node name="GenericCharacterSFX" parent="." unique_id=1641173561 instance=ExtResource("29_2yygh")]

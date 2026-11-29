@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_5vd4f")
-projectile_spawn_frame = 11
 damage = 700.0
+knockback = Vector2(200, 0)
 stun_frames_on_hit = 17
 stun_frames_on_block = 12
 recovery_start_frame = -1

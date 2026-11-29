@@ -111,13 +111,10 @@ var gatling_count : int
 func lmh_attacks_handle() -> void:
 	if AttackInput.attack_just_pressed(self, Command.CommandTypes.ONE):
 		state_machine.change_state("StandingL")
-		#state_machine.change_state("LMHStandingAttacks", {"button_pressed": Command.CommandTypes.ONE})
 	if AttackInput.attack_just_pressed(self, Command.CommandTypes.TWO):
 		state_machine.change_state("StandingM")
-		#state_machine.change_state("LMHStandingAttacks", {"button_pressed": Command.CommandTypes.TWO})
 	if AttackInput.attack_just_pressed(self, Command.CommandTypes.THREE):
 		state_machine.change_state("StandingH")
-		#state_machine.change_state("LMHStandingAttacks", {"button_pressed": Command.CommandTypes.THREE})
 
 ## Special Moves with the QCF
 func qcf_specials_handle() -> void:

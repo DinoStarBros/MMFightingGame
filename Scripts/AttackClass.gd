@@ -8,7 +8,6 @@ enum attack_types {
 var attack_type : attack_types
 
 var damage : float
-var knockback : float
+var knockback : Vector2
 var attack_pos : Vector2
-var knockback_direction : Vector2
 var hitstun_frames : int

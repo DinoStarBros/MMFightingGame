@@ -4,6 +4,57 @@ extends DirectionInput
 ## So that the DirectionInputScript wont be bloated as helll
 class_name MotionInput
 
+## Forward, Down, Down-Forward
+static func dragon_punch_forward(p: Character) -> bool:
+	if p.dir_history.size() == 0:
+		return false
+	
+	if not(p.frames_since_last_dir_input <= MOTION_INPUT_BUFFER_WINDOW):
+		return false
+	
+	var f_n_d_df : Array[bool] = [
+		down_forward_pressed(p),
+		is_input_down(p, p.dir_history[p.input_limit - 3]),
+		is_input_neutral(p, p.dir_history[p.input_limit - 4]),
+		is_input_forward(p, p.dir_history[p.input_limit - 5]),
+	]
+	
+	var f_n_d_df_n : Array[bool] = [
+		neutral_pressed(p),
+		is_input_down_forward(p, p.dir_history[p.input_limit - 3]),
+		is_input_down(p, p.dir_history[p.input_limit - 4]),
+		is_input_neutral(p, p.dir_history[p.input_limit - 5]),
+		is_input_forward(p, p.dir_history[p.input_limit - 6]),
+	]
+	
+	var f_n_d_df_f_n : Array[bool] = [
+		neutral_pressed(p),
+		is_input_forward(p, p.dir_history[p.input_limit - 3]),
+		is_input_down_forward(p, p.dir_history[p.input_limit - 4]),
+		is_input_down(p, p.dir_history[p.input_limit - 5]),
+		is_input_neutral(p, p.dir_history[p.input_limit - 6]),
+		is_input_forward(p, p.dir_history[p.input_limit - 7]),
+	]
+	
+	var f_d_df_f_n : Array[bool] = [
+		neutral_pressed(p),
+		is_input_forward(p, p.dir_history[p.input_limit - 3]),
+		is_input_down_forward(p, p.dir_history[p.input_limit - 4]),
+		is_input_down(p, p.dir_history[p.input_limit - 5]),
+		is_input_forward(p, p.dir_history[p.input_limit - 6]),
+	]
+	
+	return (
+		not false in f_n_d_df
+		or
+		not false in f_n_d_df_n
+		or
+		not false in f_n_d_df_f_n
+		or 
+		not false in f_d_df_f_n
+		
+	)
+
 
 static func quarter_circle_forward(p: Character) -> bool:
 	if p.dir_history.size() == 0:
@@ -13,42 +64,42 @@ static func quarter_circle_forward(p: Character) -> bool:
 		return false
 	
 	## At the end of QCF, Holding down forward
-	var true_qcf_holdf : Array[bool] = [
+	var d_df_f : Array[bool] = [
 		forward_pressed(p),
 		is_input_down_forward(p, p.dir_history[p.input_limit - 3]),
 		is_input_down(p, p.dir_history[p.input_limit - 4])
 	]
 	
 	## At the end of QCF, Pressed forward then neutral
-	var true_qcf_tapf : Array[bool] = [
-		dir_pressed(p, Command.CommandTypes.NEUTRAL),
+	var d_df_f_n : Array[bool] = [
+		neutral_pressed(p),
 		is_input_forward(p, p.dir_history[p.input_limit - 3]),
 		is_input_down_forward(p, p.dir_history[p.input_limit - 4]),
 		is_input_down(p, p.dir_history[p.input_limit - 5])
 	]
 	
 	## Lenient QCF, pressed down->hold forward, no df
-	var lenient_qcf_d_holdf : Array[bool] = [
+	var d_f : Array[bool] = [
 		forward_pressed(p),
 		is_input_down(p, p.dir_history[p.input_limit - 3])
 	]
 	
 	## Lenient QCF, pressed down->neutral->hold forward, no df
-	var lenient_qcf_d_n_holdf : Array[bool] = [
+	var d_n_f : Array[bool] = [
 		forward_pressed(p),
 		is_input_neutral(p, p.dir_history[p.input_limit - 3]),
 		is_input_down(p, p.dir_history[p.input_limit - 4])
 	]
 	
 	## Lenient QCF, pressed down->tap forward, no df
-	var lenient_qcf_d_tapf : Array[bool] = [
+	var d_f_n : Array[bool] = [
 		neutral_pressed(p),
 		is_input_forward(p, p.dir_history[p.input_limit - 3]),
 		is_input_down(p, p.dir_history[p.input_limit - 4]),
 	]
 	
 	## Lenient QCF, pressed down->neutral->tap forward, no df
-	var lenient_qcf_d_n_tapf : Array[bool] = [
+	var d_n_f_n : Array[bool] = [
 		neutral_pressed(p),
 		is_input_forward(p, p.dir_history[p.input_limit - 3]),
 		is_input_neutral(p, p.dir_history[p.input_limit - 4]),
@@ -59,45 +110,15 @@ static func quarter_circle_forward(p: Character) -> bool:
 	# check if all elements in array are true
 	# which means all the inputs are in the correct order
 	return (
-	not false in true_qcf_holdf
+	not false in d_df_f
 	or
-	not false in true_qcf_tapf
+	not false in d_df_f_n
 	or
-	not false in lenient_qcf_d_holdf
+	not false in d_f
 	or
-	not false in lenient_qcf_d_n_holdf
+	not false in d_n_f
 	or 
-	not false in lenient_qcf_d_tapf
+	not false in d_f_n
 	or
-	not false in lenient_qcf_d_n_tapf
-	)
-
-## Forward, Down, Down-Forward
-static func dragon_punch_forward(p: Character) -> bool:
-	if p.dir_history.size() == 0:
-		return false
-	
-	if not(p.frames_since_last_dir_input <= MOTION_INPUT_BUFFER_WINDOW):
-		return false
-	
-	var dp_with_neutral_holddf : Array[bool] = [
-		down_forward_pressed(p),
-		is_input_down(p, p.dir_history[p.input_limit - 3]),
-		is_input_neutral(p, p.dir_history[p.input_limit - 4]),
-		is_input_forward(p, p.dir_history[p.input_limit - 5]),
-	]
-	
-	var dp_with_neutral_tapdf : Array[bool] = [
-		neutral_pressed(p),
-		is_input_down_forward(p, p.dir_history[p.input_limit - 3]),
-		is_input_down(p, p.dir_history[p.input_limit - 4]),
-		is_input_neutral(p, p.dir_history[p.input_limit - 5]),
-		is_input_forward(p, p.dir_history[p.input_limit - 6]),
-	]
-	
-	return (
-		not false in dp_with_neutral_holddf
-		or
-		not false in dp_with_neutral_tapdf
-		
+	not false in d_n_f_n
 	)

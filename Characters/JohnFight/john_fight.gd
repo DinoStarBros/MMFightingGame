@@ -37,8 +37,7 @@ func hurt(attack: AttackClass) -> void:
 	state_machine.change_state(
 		"Hurt1",
 		{
-			"knockback": attack.knockback,
-			"hitstun": attack.hitstun_frames
+			"attack": attack
 		}
 	)
 

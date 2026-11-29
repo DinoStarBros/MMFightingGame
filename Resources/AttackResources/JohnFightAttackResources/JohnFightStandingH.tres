@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_uhv7i")
 damage = 750.0
-knockback = 700.0
+knockback = Vector2(700, 0)
 stun_frames_on_hit = 21
 stun_frames_on_block = 15
 recovery_start_frame = 14

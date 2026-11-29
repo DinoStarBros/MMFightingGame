@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ci7dosfe6ipwx" path="res://Scenes/GenericCharacterSFX/generic_character_sfx.gd" id="1_i5len"]
 [ext_resource type="AudioStream" uid="uid://dk4pw2aaihpsh" path="res://Audio/crokSfx/cartoon-punch-whack_A#_minor.wav" id="2_k0t2m"]
+[ext_resource type="AudioStream" uid="uid://cw0s6bkxlwn2b" path="res://Audio/splashtownSFX/Jump.wav" id="3_jnuxx"]
 
 [node name="GenericCharacterSFX" type="Node" unique_id=1641173561]
 script = ExtResource("1_i5len")
@@ -17,4 +18,9 @@ unique_name_in_owner = true
 stream = ExtResource("2_k0t2m")
 volume_db = -10.0
 pitch_scale = 0.7
+bus = &"SFX"
+
+[node name="dp_rise" type="AudioStreamPlayer" parent="." unique_id=740217421]
+unique_name_in_owner = true
+stream = ExtResource("3_jnuxx")
 bus = &"SFX"

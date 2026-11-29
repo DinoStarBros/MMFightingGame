@@ -1,19 +1,14 @@
 extends State
 
-# This'll have a lot of changes soon
-# Just for testing
-
 var hitstun : float = 0
-var knockback : float = 0
+var knockback : Vector2
 
 func enter(extra_data: Dictionary = {}) -> void:
-	hitstun = extra_data["hitstun"]
-	knockback = extra_data["knockback"]
+	hitstun = extra_data["attack"].hitstun_frames
+	knockback = extra_data["attack"].knockback
 	
-	p.velocity.x = -knockback * p.current_side_facing
+	p.velocity.x = -knockback.x * p.current_side_facing
 	p.character_anim.play_hurt()
-	
-	frames_elapsed = 0
 	p.generic_character_sfx.play_hurt1()
 
 func physics_update(delta: float) -> void:

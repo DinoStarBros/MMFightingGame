@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_b1wm0")
 damage = 500.0
-knockback = 150.0
 stun_frames_on_hit = 16
 stun_frames_on_block = 10
 recovery_start_frame = 10

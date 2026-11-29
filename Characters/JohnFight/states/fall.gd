@@ -13,5 +13,4 @@ func physics_update(delta: float) -> void:
 	frames_elapsed += 1
 	
 	if p.is_on_floor():
-		#print(frames_elapsed)
 		state_machine.change_state("LandingRecovery")

@@ -6,6 +6,7 @@
 script = ExtResource("1_46vgv")
 projectile_speed = 800.0
 damage = 700.0
+knockback = Vector2(150, 0)
 stun_frames_on_hit = 17
 stun_frames_on_block = 12
 recovery_start_frame = -1
