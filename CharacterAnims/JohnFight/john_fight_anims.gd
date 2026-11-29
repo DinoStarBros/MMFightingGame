@@ -56,6 +56,12 @@ func qcf_heavy() -> void:
 func dp_light() -> void:
 	play_animation("dp_light")
 
+func dp_medium() -> void:
+	play_animation("dp_medium")
+
+func dp_heavy() -> void:
+	play_animation("dp_heavy")
+
 func play_normal_hurt() -> void:
 	call_deferred("play_animation", "normal_hurt")
 

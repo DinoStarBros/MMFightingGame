@@ -108,7 +108,9 @@ unique_name_in_owner = true
 position = Vector2(0, -38)
 scale = Vector2(5.3, 5.3)
 hitboxes = {
+&"DPH": NodePath("Hitboxes/DPH"),
 &"DPL": NodePath("Hitboxes/DPL"),
+&"DPM": NodePath("Hitboxes/DPM"),
 &"StandingH": NodePath("Hitboxes/StandingH"),
 &"StandingL": NodePath("Hitboxes/StandingL"),
 &"StandingM": NodePath("Hitboxes/StandingM")

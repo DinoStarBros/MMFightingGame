@@ -6,6 +6,5 @@ func enter(extra_data: Dictionary = {}) -> void:
 	p.velocity.x = (p.forward_dash_speed * 0.5) * p.current_side_facing
 
 func physics_update(delta: float) -> void:
-	
 	if p.velocity.y > 0:
 		state_machine.change_state("Fall")

@@ -131,6 +131,10 @@ func qcf_specials_handle() -> void:
 func dp_specials_handle() -> void:
 	if AttackInput.attack_just_pressed(self, Command.CommandTypes.ONE):
 		state_machine.change_state("DPL")
+	if AttackInput.attack_just_pressed(self, Command.CommandTypes.TWO):
+		state_machine.change_state("DPM")
+	if AttackInput.attack_just_pressed(self, Command.CommandTypes.THREE):
+		state_machine.change_state("DPH")
 
 ## All grounded attacks/actions, like LMH attacks, Fireball, DP, etc.
 func grounded_attacks_handle() -> void:

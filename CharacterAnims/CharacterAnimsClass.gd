@@ -68,6 +68,12 @@ func qcf_heavy() -> void:
 func dp_light() -> void:
 	assert(false, "Override this function")
 
+func dp_medium() -> void:
+	assert(false, "Override this function")
+
+func dp_heavy() -> void:
+	assert(false, "Override this function")
+
 func play_normal_hurt() -> void:
 	assert(false, "Override this function")
 
