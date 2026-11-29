@@ -9,3 +9,4 @@ func enter(extra_data: Dictionary = {}) -> void:
 func physics_update(delta: float) -> void:
 	if !DirectionInput.forward_pressed(p):
 		state_machine.change_state("Idle")
+	p.grounded_attacks_handle()
