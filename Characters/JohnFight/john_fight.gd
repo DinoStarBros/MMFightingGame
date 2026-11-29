@@ -34,8 +34,29 @@ func _physics_process(delta: float) -> void:
 	# 1
 
 func hurt(attack: AttackClass) -> void:
+	var state_to_change_to : StringName
+	match attack.hit_effect_type:
+		attack.HitEffectType.NORMAL:
+			state_to_change_to = "NormalHurt"
+		attack.HitEffectType.LAUNCH:
+			state_to_change_to = "LaunchHurt"
+		attack.HitEffectType.KNOCKDOWN:
+			state_to_change_to = "KnockdownHurt"
+		attack.HitEffectType.SLAM:
+			state_to_change_to = "SlamHurt"
+		attack.HitEffectType.GROUND_BOUNCE:
+			state_to_change_to = "GroundBounceHurt"
+		attack.HitEffectType.WALL_BOUNCE:
+			state_to_change_to = "WallBounceHurt"
+		attack.HitEffectType.STAGGER:
+			state_to_change_to = "StaggerHurt"
+		attack.HitEffectType.SPIN_OUT:
+			state_to_change_to = "SpinOutHurt"
+		_:
+			state_to_change_to = "NormalHurt"
+	
 	state_machine.change_state(
-		"Hurt1",
+		state_to_change_to,
 		{
 			"attack": attack
 		}

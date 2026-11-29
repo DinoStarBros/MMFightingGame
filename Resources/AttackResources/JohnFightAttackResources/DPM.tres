@@ -5,10 +5,10 @@
 [resource]
 script = ExtResource("1_8l7p1")
 damage = 1200.0
-knockback = 700.0
 stun_frames_on_hit = 21
 stun_frames_on_block = 15
 recovery_start_frame = 14
 total_frames = 48
 startup_frames_time = 6
+hit_effect_type = 1
 metadata/_custom_type_script = "uid://cl78baa2ij84u"

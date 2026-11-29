@@ -9,5 +9,3 @@ class_name RisingAttackResource
 @export var cut_vel_at_apex : bool = true
 ## The frames you spend going up after launching. After the frames are done, you go back down.
 @export var launch_frames : int = 10
-
-@export var launch_up_knockback: float = 1000

@@ -6,10 +6,10 @@
 script = ExtResource("1_rmnws")
 launch_frames = 12
 damage = 1300.0
-knockback = 700.0
 stun_frames_on_hit = 21
 stun_frames_on_block = 15
 recovery_start_frame = 14
 total_frames = 57
 startup_frames_time = 7
+hit_effect_type = 1
 metadata/_custom_type_script = "uid://cl78baa2ij84u"

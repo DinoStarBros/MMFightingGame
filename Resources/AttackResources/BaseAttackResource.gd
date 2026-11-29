@@ -13,5 +13,9 @@ class_name BaseAttackResource
 ## IN the case of rising attacks, it's the frame that character rises/jumps up.
 @export var startup_frames_time: int = 4
 
+@export_category("Attack & Hit effect categorization")
+@export var attack_type : AttackClass.AttackType
+@export var hit_effect_type : AttackClass.HitEffectType
+
 @export_category("Cancel/Gatling stuff")
 @export var cancel_routes : Dictionary[Command.CommandTypes, StringName]
