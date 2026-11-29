@@ -14,7 +14,6 @@ func enter(extra_data: Dictionary = {}) -> void:
 
 func physics_update(delta: float) -> void:
 	frames_elapsed += 1
-	p.velocity.y *= 0.7
 	
 	p.apply_friction(0.9)
 	if frames_elapsed >= hitstun:

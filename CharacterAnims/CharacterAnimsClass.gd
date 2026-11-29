@@ -68,7 +68,10 @@ func qcf_heavy() -> void:
 func dp_light() -> void:
 	assert(false, "Override this function")
 
-func play_hurt() -> void:
+func play_normal_hurt() -> void:
+	assert(false, "Override this function")
+
+func play_knockdown_hurt() -> void:
 	assert(false, "Override this function")
 
 func show_specific_sprite(sprite_name: String) -> void:

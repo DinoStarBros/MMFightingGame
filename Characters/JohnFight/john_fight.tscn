@@ -46,6 +46,7 @@
 [ext_resource type="Script" uid="uid://mp7yqd4p03kx" path="res://Characters/JohnFight/states/HurtStates/wallbounce_hurt.gd" id="43_5a1ro"]
 [ext_resource type="Script" uid="uid://w5mkb1ncgt0e" path="res://Characters/JohnFight/states/HurtStates/stagger_hurt.gd" id="44_wln63"]
 [ext_resource type="Script" uid="uid://0kqhhf1d38q5" path="res://Characters/JohnFight/states/HurtStates/spinout_hurt.gd" id="45_32rx5"]
+[ext_resource type="Script" uid="uid://daj4bwrdiv2vj" path="res://Characters/JohnFight/states/rising_attack_land_recovery.gd" id="46_5a1ro"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4coxi"]
 size = Vector2(74, 159)
@@ -169,6 +170,9 @@ script = ExtResource("13_un0rh")
 
 [node name="LandingRecovery" type="Node" parent="StateMachine" unique_id=1515631268]
 script = ExtResource("12_ecpc3")
+
+[node name="RisingAttackLandRecovery" type="Node" parent="StateMachine" unique_id=2008282171]
+script = ExtResource("46_5a1ro")
 
 [node name="StandingAttacks" type="Node" parent="StateMachine" unique_id=1660733088]
 

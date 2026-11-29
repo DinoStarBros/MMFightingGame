@@ -8,7 +8,7 @@ func enter(extra_data: Dictionary = {}) -> void:
 	knockback = extra_data["attack"].knockback
 	
 	p.velocity.x = -knockback.x * p.current_side_facing
-	p.character_anim.play_hurt()
+	p.character_anim.play_normal_hurt()
 	p.generic_character_sfx.play_hurt1()
 
 func physics_update(delta: float) -> void:

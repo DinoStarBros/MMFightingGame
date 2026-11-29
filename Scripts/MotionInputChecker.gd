@@ -12,46 +12,50 @@ static func dragon_punch_forward(p: Character) -> bool:
 	if not(p.frames_since_last_dir_input <= MOTION_INPUT_BUFFER_WINDOW):
 		return false
 	
-	var f_n_d_df : Array[bool] = [
+	var n_f_n_d_df : Array[bool] = [
 		down_forward_pressed(p),
 		is_input_down(p, p.dir_history[p.input_limit - 3]),
 		is_input_neutral(p, p.dir_history[p.input_limit - 4]),
 		is_input_forward(p, p.dir_history[p.input_limit - 5]),
+		is_input_neutral(p, p.dir_history[p.input_limit - 6]),
 	]
 	
-	var f_n_d_df_n : Array[bool] = [
+	var n_f_n_d_df_n : Array[bool] = [
 		neutral_pressed(p),
 		is_input_down_forward(p, p.dir_history[p.input_limit - 3]),
 		is_input_down(p, p.dir_history[p.input_limit - 4]),
 		is_input_neutral(p, p.dir_history[p.input_limit - 5]),
 		is_input_forward(p, p.dir_history[p.input_limit - 6]),
+		is_input_neutral(p, p.dir_history[p.input_limit - 7]),
 	]
 	
-	var f_n_d_df_f_n : Array[bool] = [
+	var n_f_n_d_df_f_n : Array[bool] = [
 		neutral_pressed(p),
 		is_input_forward(p, p.dir_history[p.input_limit - 3]),
 		is_input_down_forward(p, p.dir_history[p.input_limit - 4]),
 		is_input_down(p, p.dir_history[p.input_limit - 5]),
 		is_input_neutral(p, p.dir_history[p.input_limit - 6]),
 		is_input_forward(p, p.dir_history[p.input_limit - 7]),
+		is_input_neutral(p, p.dir_history[p.input_limit - 8]),
 	]
 	
-	var f_d_df_f_n : Array[bool] = [
+	var n_f_d_df_f_n : Array[bool] = [
 		neutral_pressed(p),
 		is_input_forward(p, p.dir_history[p.input_limit - 3]),
 		is_input_down_forward(p, p.dir_history[p.input_limit - 4]),
 		is_input_down(p, p.dir_history[p.input_limit - 5]),
 		is_input_forward(p, p.dir_history[p.input_limit - 6]),
+		is_input_neutral(p, p.dir_history[p.input_limit - 7]),
 	]
 	
 	return (
-		not false in f_n_d_df
+		not false in n_f_n_d_df
 		or
-		not false in f_n_d_df_n
+		not false in n_f_n_d_df_n
 		or
-		not false in f_n_d_df_f_n
+		not false in n_f_n_d_df_f_n
 		or 
-		not false in f_d_df_f_n
+		not false in n_f_d_df_f_n
 		
 	)
 

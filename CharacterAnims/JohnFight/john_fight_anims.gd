@@ -56,9 +56,11 @@ func qcf_heavy() -> void:
 func dp_light() -> void:
 	play_animation("dp_light")
 
-func play_hurt() -> void:
-	call_deferred("play_animation", "hurt")
-	#play_animation("hurt")
+func play_normal_hurt() -> void:
+	call_deferred("play_animation", "normal_hurt")
+
+func play_knockdown_hurt() -> void:
+	call_deferred("play_animation", "knockdown_hurt")
 
 func play_animation(animation_name : StringName):
 	anim.stop()

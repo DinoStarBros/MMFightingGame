@@ -16,7 +16,7 @@ func physics_update(delta: float) -> void:
 		if p.is_on_floor():
 			state_machine.change_state("Idle")
 		else:
-			state_machine.change_state("Fall")
+			state_machine.change_state("Fall", {"extra_landing_recovery_frames": rising_attack_resource.landing_recovery_frames})
 
 func exit() -> void:
 	if rising_attack_resource.cut_vel_at_apex:
