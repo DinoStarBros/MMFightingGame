@@ -30,9 +30,9 @@ func load_data_from_resource(attack_move_resource: BaseAttackResource) -> void:
 	attack.damage = attack_move_resource.damage
 	attack.knockback = attack_move_resource.knockback
 	attack.hitstun_frames = attack_move_resource.stun_frames_on_hit
+	attack.blockstun_frames = attack_move_resource.stun_frames_on_block
 	attack.attack_type = attack_move_resource.attack_type
 	attack.hit_effect_type = attack_move_resource.hit_effect_type
-	#prints(attack.hit_effect_type, name)
 
 func _hurtbox_entered(area : Area2D) -> void:
 	if area is HurtboxComponent:

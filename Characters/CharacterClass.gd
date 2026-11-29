@@ -78,6 +78,7 @@ var frames_since_last_dir_input : int
 var frames_since_last_atk_input : int
 var dir_frames_length_history : Array
 var atk_frames_length_history : Array
+var is_blocking : bool = false ## For now it's mainly just when holding back, but idk how else you could block
 
 var gatling_count : int
 

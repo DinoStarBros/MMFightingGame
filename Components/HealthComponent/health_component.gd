@@ -2,6 +2,7 @@ extends Node2D
 class_name HealthComponent
 
 @export var health_bar : FancyHealthbar
+@export var p : Character
 
 @export var max_hp : int = 10000
 var hp : int:
@@ -10,6 +11,12 @@ var hp : int:
 
 func _ready() -> void:
 	hp = max_hp
+
+func calculate_damage(attack: AttackClass) -> void:
+	if p.is_blocking:
+		pass
+	else:
+		hp -= roundi(attack.damage)
 
 func _physics_process(delta: float) -> void:
 	if health_bar:

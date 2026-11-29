@@ -71,6 +71,9 @@ func play_knockdown_hurt() -> void:
 func play_sprint_forward() -> void:
 	play_animation("sprint_forward")
 
+func play_block() -> void:
+	play_animation("block")
+
 func play_animation(animation_name : StringName):
 	anim.stop()
 	anim.play(animation_name)

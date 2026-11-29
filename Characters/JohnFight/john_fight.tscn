@@ -50,6 +50,7 @@
 [ext_resource type="Script" uid="uid://w5mkb1ncgt0e" path="res://Characters/JohnFight/states/HurtStates/stagger_hurt.gd" id="44_wln63"]
 [ext_resource type="Script" uid="uid://0kqhhf1d38q5" path="res://Characters/JohnFight/states/HurtStates/spinout_hurt.gd" id="45_32rx5"]
 [ext_resource type="Script" uid="uid://daj4bwrdiv2vj" path="res://Characters/JohnFight/states/rising_attack_land_recovery.gd" id="46_5a1ro"]
+[ext_resource type="Script" uid="uid://cjvm1gwp1yocb" path="res://Characters/JohnFight/states/block.gd" id="50_34byq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4coxi"]
 size = Vector2(74, 159)
@@ -92,8 +93,9 @@ position = Vector2(0, 9.5)
 shape = SubResource("RectangleShape2D_4coxi")
 debug_color = Color(0, 0.6, 0, 0.41960785)
 
-[node name="HealthComponent" parent="." unique_id=1186497212 node_paths=PackedStringArray("health_bar") instance=ExtResource("23_4coxi")]
+[node name="HealthComponent" parent="." unique_id=1186497212 node_paths=PackedStringArray("health_bar", "p") instance=ExtResource("23_4coxi")]
 health_bar = NodePath("../CanvasLayer/FancyHealthbar")
+p = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1929916068]
 visible = false
@@ -242,5 +244,8 @@ script = ExtResource("44_wln63")
 
 [node name="SpinOutHurt" type="Node" parent="StateMachine" unique_id=713499338]
 script = ExtResource("45_32rx5")
+
+[node name="Block" type="Node" parent="StateMachine" unique_id=112076659]
+script = ExtResource("50_34byq")
 
 [node name="GenericCharacterSFX" parent="." unique_id=1641173561 instance=ExtResource("29_2yygh")]

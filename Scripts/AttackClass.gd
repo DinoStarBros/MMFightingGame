@@ -26,3 +26,4 @@ var damage : float
 var knockback : Vector2
 var attack_pos : Vector2
 var hitstun_frames : int
+var blockstun_frames : int

@@ -5,7 +5,6 @@ func enter(extra_data: Dictionary = {}) -> void:
 	p.character_anim.back_dash()
 
 func physics_update(delta: float) -> void:
-	
 	p.velocity.x *= p.b_dash_friction
 	
 	frames_elapsed += 1

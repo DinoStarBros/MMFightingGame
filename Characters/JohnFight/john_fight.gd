@@ -32,6 +32,8 @@ func _physics_process(delta: float) -> void:
 	# 22
 	# 20
 	# 1
+	
+	is_blocking = state_machine.current_state.name == "Back"
 
 func hurt(attack: AttackClass) -> void:
 	var state_to_change_to : StringName
@@ -55,12 +57,21 @@ func hurt(attack: AttackClass) -> void:
 		_:
 			state_to_change_to = "NormalHurt"
 	
-	state_machine.change_state(
-		state_to_change_to,
-		{
-			"attack": attack
-		}
-	)
+	if is_blocking:
+		state_machine.change_state(
+			"Block",
+			{
+				"attack": attack
+			}
+		)
+
+	else:
+		state_machine.change_state(
+			state_to_change_to,
+			{
+				"attack": attack
+			}
+		)
 
 func spawn_bullet(attack_resource : ProjectileAttackResource) -> void:
 	var bullet : Projectile = References.bullet_scn.instantiate()

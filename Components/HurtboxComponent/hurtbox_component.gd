@@ -26,5 +26,6 @@ func collision_layer_setup(is_p1: bool) -> void:
 		set_collision_mask_value(4, true)
 
 func on_hit(attack: AttackClass) -> void:
-	health_component.hp -= roundi(attack.damage)
+	#health_component.hp -= roundi(attack.damage)
+	health_component.calculate_damage(attack)
 	Hurt.emit(attack)

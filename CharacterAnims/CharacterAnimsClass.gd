@@ -83,5 +83,8 @@ func play_knockdown_hurt() -> void:
 func play_sprint_forward() -> void:
 	assert(false, "Override this function")
 
+func play_block() -> void:
+	assert(false, "Override this function")
+
 func show_specific_sprite(sprite_name: String) -> void:
 	assert(false, "Override this function")
