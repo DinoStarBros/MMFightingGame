@@ -29,6 +29,9 @@
 [ext_resource type="Script" uid="uid://5g65rc1jydtj" path="res://Characters/JohnFight/states/standing_medium.gd" id="16_3klag"]
 [ext_resource type="Script" uid="uid://bq2ptby6pnq4w" path="res://Characters/JohnFight/states/standing_heavy.gd" id="17_ur5bw"]
 [ext_resource type="Script" uid="uid://ba6t0fijg8f0c" path="res://Characters/JohnFight/states/qcf_light.gd" id="18_feh3i"]
+[ext_resource type="Script" uid="uid://ccwiwnjlnfpnu" path="res://Characters/JohnFight/states/crouch.gd" id="19_wmetg"]
+[ext_resource type="Script" uid="uid://btxvlwuya5555" path="res://Characters/JohnFight/states/crouch_back.gd" id="20_8p7cu"]
+[ext_resource type="Script" uid="uid://d1x27vc7x1tod" path="res://Characters/JohnFight/states/crouch_forward.gd" id="20_j8poo"]
 [ext_resource type="Script" uid="uid://ddy67n8jvl78x" path="res://Characters/JohnFight/states/qcf_medium.gd" id="21_ecpc3"]
 [ext_resource type="PackedScene" uid="uid://b22elq4qgcjq7" path="res://Components/HurtboxComponent/hurtbox_component.tscn" id="22_a66md"]
 [ext_resource type="Script" uid="uid://dgwfchd1xieio" path="res://Characters/JohnFight/states/sprint_forward.gd" id="22_ss4kd"]
@@ -145,6 +148,15 @@ debug = NodePath("../CanvasLayer/state")
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=706117107]
 script = ExtResource("6_2st6u")
+
+[node name="Crouch" type="Node" parent="StateMachine" unique_id=629113975]
+script = ExtResource("19_wmetg")
+
+[node name="CrouchForward" type="Node" parent="StateMachine" unique_id=1324419002]
+script = ExtResource("20_j8poo")
+
+[node name="CrouchBack" type="Node" parent="StateMachine" unique_id=436350656]
+script = ExtResource("20_8p7cu")
 
 [node name="Forward" type="Node" parent="StateMachine" unique_id=892806659]
 script = ExtResource("5_fn73y")

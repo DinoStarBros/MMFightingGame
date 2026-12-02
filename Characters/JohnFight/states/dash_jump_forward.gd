@@ -1,6 +1,7 @@
 extends State
 
 func enter(extra_data: Dictionary = {}) -> void:
+	
 	p.character_anim.jump()
 	p.velocity.y = -p.jump_speed
 	p.velocity.x = (p.forward_dash_speed * 0.5) * p.current_side_facing

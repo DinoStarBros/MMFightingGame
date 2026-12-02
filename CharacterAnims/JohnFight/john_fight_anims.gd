@@ -74,6 +74,15 @@ func play_sprint_forward() -> void:
 func play_block() -> void:
 	play_animation("block")
 
+func play_crouch() -> void:
+	play_animation("crouch")
+
+func play_crouch_forward() -> void:
+	play_animation("crouch_forward")
+
+func play_crouch_back() -> void:
+	play_animation("crouch_back")
+
 func play_animation(animation_name : StringName):
 	anim.stop()
 	anim.play(animation_name)

@@ -9,4 +9,7 @@ func enter(extra_data: Dictionary = {}) -> void:
 func physics_update(delta: float) -> void:
 	if !DirectionInput.forward_pressed(p):
 		state_machine.change_state("Idle")
+	
+	if DirectionInput.up_forward_pressed(p) and p.can_dash_jump:
+		state_machine.change_state("DashJumpForward")
 	p.grounded_attacks_handle()

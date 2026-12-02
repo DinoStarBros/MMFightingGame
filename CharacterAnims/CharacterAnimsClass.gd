@@ -46,7 +46,6 @@ func forward_dash() -> void:
 func back_dash() -> void:
 	assert(false, "Override this function")
 
-
 func standing_light() -> void:
 	assert(false, "Override this function")
 
@@ -84,6 +83,15 @@ func play_sprint_forward() -> void:
 	assert(false, "Override this function")
 
 func play_block() -> void:
+	assert(false, "Override this function")
+
+func play_crouch() -> void:
+	assert(false, "Override this function")
+
+func play_crouch_forward() -> void:
+	assert(false, "Override this function")
+
+func play_crouch_back() -> void:
 	assert(false, "Override this function")
 
 func show_specific_sprite(sprite_name: String) -> void:
